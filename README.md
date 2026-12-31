@@ -1,93 +1,207 @@
 # Predictive Maintenance using Deep Learning
 
-## Project Description
+## Project Overview
 
-This project develops a deep learning model to predict machine failure using sensor measurements.
-
-The objective is to reduce unexpected machine downtime by predicting failures before they occur.
+This project develops a Deep Learning model to predict machine failures using sensor measurements from industrial equipment. The objective is to identify potential failures before they occur, enabling predictive maintenance and reducing unexpected downtime.
 
 ---
 
 ## Dataset
 
-AI4I 2020 Predictive Maintenance Dataset
+**AI4I 2020 Predictive Maintenance Dataset**
 
-Features
+### Features
 
 - Type
-- Air Temperature
-- Process Temperature
-- Rotational Speed
-- Torque
-- Tool Wear
+- Air Temperature (K)
+- Process Temperature (K)
+- Rotational Speed (rpm)
+- Torque (Nm)
+- Tool Wear (min)
 
-Target
+### Target
 
-Machine Failure
+- Machine Failure (0 = No Failure, 1 = Failure)
 
 ---
 
-## Technologies
+## Technologies Used
 
 - Python
-- TensorFlow
-- Keras
-- Scikit-Learn
+- TensorFlow / Keras
+- Scikit-learn
 - Pandas
 - NumPy
 - Flask
+- Joblib
 - Git
+- GitHub
 
 ---
 
 ## Project Structure
 
 ```
-data/
-docs/
-models/
-model_registry/
-notebooks/
-pipeline/
-src/
-templates/
-static/
+268320D_Advanced_Deep_Learning_Project/
+
+├── data/
+├── deployment/
+├── docs/
+├── model_registry/
+├── models/
+├── notebooks/
+├── pipeline/
+├── src/
+├── static/
+├── templates/
+├── README.md
+├── requirements.txt
+└── .gitignore
 ```
 
 ---
 
 ## Model Performance
 
-Accuracy : 92.6%
+| Metric | Value |
+|---------|--------|
+| Accuracy | **92.6%** |
+| Recall | **81.0%** |
+| ROC-AUC | **0.9504** |
 
-Recall : 81%
+The model uses:
 
-ROC AUC : 0.9504
+- StandardScaler
+- Deep Neural Network (TensorFlow/Keras)
+- EarlyStopping
+- Class Weight Balancing
 
 ---
 
-## Running the Project
+## Installation
 
-Install dependencies
+Clone the repository.
+
+```bash
+git clone <your-github-link>
+```
+
+Move into the project directory.
+
+```bash
+cd 268320D_Advanced_Deep_Learning_Project
+```
+
+Install dependencies.
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run Flask API
+---
+
+## Running the Project
+
+### Train the model
 
 ```bash
-python src/app.py
+python src/train.py
 ```
 
-Run inference
+### Evaluate the model
+
+```bash
+python src/evaluate.py
+```
+
+### Run inference
 
 ```bash
 python src/inference.py
 ```
 
+### Start the Flask API
+
+```bash
+python src/app.py
+```
+
+---
+
+## Model Registry
+
+The project includes a simple model registry.
+
+Models are automatically stored as:
+
+```
+model_registry/
+    approved/
+    rejected/
+```
+
+Each registered model contains:
+
+- Trained model
+- Scaler
+- Metadata
+
+---
+
+## Deployment
+
+The trained model is deployed using a Flask REST API.
+
+Example endpoint:
+
+```
+POST /predict
+```
+
+Returns
+
+```json
+{
+    "prediction": 0,
+    "probability": 0.00019
+}
+```
+
+---
+
+## CI/CD
+
+The repository includes a GitHub Actions workflow for automated project validation.
+
+Workflow location:
+
+```
+.github/workflows/python.yml
+```
+
+---
+
+## Documentation
+
+Additional documentation is available in the **docs/** folder.
+
+- Technical Decision Note
+- Architecture Diagram
+
 ---
 
 ## Author
 
-Tharindu Lakshan De Silva
+**Tharindu Lakshan De Silva**
+
+University of Moratuwa
+
+MSc in Data Science & Artificial Intelligence
+
+BSc (Hons) Mechanical Engineering
+
+---
+
+## License
+
+This project was developed for academic purposes as part of the 268320D Applied AI / Advanced Deep Learning coursework.
