@@ -1,0 +1,8 @@
+{
+    "version": "v5",
+    "accuracy": 0.926,
+    "recall": 0.81,
+    "roc_auc": 0.9504,
+    "approved": true,
+    "registered_at": "2026-12-31 17:43:57"
+}

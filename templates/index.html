@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Machine Failure Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Predictive Maintenance</h1>
+
+<form method="POST">
+
+<label>Type</label>
+<input type="number" name="type" required>
+
+<label>Air Temperature (K)</label>
+<input type="number" step="0.1" name="air" required>
+
+<label>Process Temperature (K)</label>
+<input type="number" step="0.1" name="process" required>
+
+<label>Rotational Speed (rpm)</label>
+<input type="number" name="speed" required>
+
+<label>Torque (Nm)</label>
+<input type="number" step="0.1" name="torque" required>
+
+<label>Tool Wear (min)</label>
+<input type="number" name="wear" required>
+
+<button type="submit">
+Predict
+</button>
+
+</form>
+
+{% if prediction is not none %}
+
+<hr>
+
+<h2>Prediction</h2>
+
+<p><strong>Status:</strong> {{ prediction }}</p>
+
+<p><strong>Probability:</strong> {{ probability }}</p>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
